@@ -297,6 +297,8 @@ h1,h2{font-weight:400}
  <button class="btn" onclick="launchConfetti();showToast('Happy Birthday, Sundari! ❤️')">Celebrate Again 🎉</button>
  <button class="btn secondary" onclick="restart()">Watch Again ↻</button>
 </section>
+  <audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
+  
 
 <script>
 /* PERSONAL DETAILS — already filled in */
@@ -473,6 +475,20 @@ function showToast(message){
   const t=document.getElementById("toast");t.textContent=message;t.style.display="block";
   clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display="none",2300);
 }
+  const bgMusic = document.getElementById("bgMusic");
+
+function startMusic() {
+  if (!bgMusic) return;
+  bgMusic.play().then(() => {
+    document.removeEventListener("pointerdown", startMusic);
+    document.removeEventListener("keydown", startMusic);
+  }).catch(() => {});
+}
+
+window.addEventListener("DOMContentLoaded", startMusic);
+document.addEventListener("pointerdown", startMusic, { once: true });
+document.addEventListener("keydown", startMusic, { once: true });
+  
 </script>
 </body>
 </html>
