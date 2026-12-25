@@ -1,643 +1,477 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090611">
-<title>A Little Forever | Birthday Surprise</title>
-
+<title>R&D — Sundari's Birthday Surprise</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
 <style>
 :root{
---bg:#090611;
---pink:#ff55a5;
---light:#ffc0dc;
---purple:#a94dff;
---white:#fff2fa;
+  --bg:#090611;--panel:rgba(30,18,39,.78);--pink:#ff6da9;
+  --pink2:#ff9bc4;--purple:#b58aff;--white:#fff7fc;--muted:#cbbdce;
 }
-*{box-sizing:border-box}
-html,body{
-margin:0;width:100%;min-height:100%;
-background:var(--bg);color:var(--white);
-font-family:Poppins,sans-serif
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{min-height:100vh;background:var(--bg);color:var(--white);font-family:Poppins,Arial,sans-serif;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--pink2);outline-offset:4px}
+#stars,#matrix,#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#stars{z-index:-4;background:radial-gradient(ellipse at 50% 0%,#281633 0%,#100b1b 48%,#07050d 100%)}
+#matrix{z-index:-3;opacity:.27}
+#confetti{z-index:20}
+#petals{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.petal{position:absolute;top:-30px;color:#ff7eae;opacity:.65;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(40px,110vh,0) rotate(500deg);opacity:.05}}
+.screen{display:none;min-height:100svh;width:100%;padding:44px 18px 36px;align-items:center;justify-content:center;flex-direction:column;text-align:center;position:relative;isolation:isolate}
+.screen.active{display:flex;animation:screenIn .65s ease both}
+@keyframes screenIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.kicker{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#d8b8d0;margin-bottom:14px}
+h1,h2{font-weight:400}
+.serif{font-family:"DM Serif Display",Georgia,serif}
+.script{font-family:"Great Vibes",cursive;color:var(--pink2);font-size:clamp(42px,9vw,76px);line-height:1.1}
+.heading{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(28px,6vw,48px);line-height:1.2}
+.sub{max-width:560px;color:var(--muted);font-size:13px;line-height:1.9;margin:12px auto}
+.glow{text-shadow:0 0 12px #ff6da9,0 0 36px #ff4c9a70}
+.btn{border:1px solid #ff9bc477;color:white;background:linear-gradient(100deg,#fa5799,#a45be9);padding:13px 25px;border-radius:999px;margin:10px 5px;box-shadow:0 8px 30px #e54d9640;transition:.25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 35px #e54d9660}
+.btn.secondary{background:#ffffff10;border-color:#ffffff30;box-shadow:none}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.tiny{font-size:10px;color:#b9a9c0;letter-spacing:1px}
+.panel{
+ width:100%;height:70vh;min-height:420px;max-height:760px;max-width:560px;
+ overflow-y:auto;padding:28px 22px;border-radius:24px;
+ border:1px solid #ffffff28;background:linear-gradient(145deg,#29172dbd,#100c1dcc);
+ box-shadow:0 20px 70px #0008,0 0 35px #ff5c9b18;backdrop-filter:blur(14px);
 }
-body{overflow:hidden}
-button{font-family:inherit;cursor:pointer}
-#app{
-height:100dvh;min-height:560px;
-position:relative;overflow:hidden;
-background:radial-gradient(ellipse at 50% 20%,#3a1030 0%,#170b1b 40%,#090611 78%)
-}
-#app:before{
-content:"";position:absolute;inset:0;pointer-events:none;
-background-image:radial-gradient(#ff8acb 1px,transparent 1px);
-background-size:55px 55px;opacity:.23
-}
-.top{
-position:absolute;top:0;left:0;right:0;
-padding:20px 22px;display:flex;
-justify-content:space-between;align-items:center;z-index:10
-}
-.brand{font-size:11px;letter-spacing:5px;color:#e9a5ca}
-.music{
-background:#211322;border:1px solid #69415c;
-color:#ffe1f0;border-radius:30px;padding:11px 17px;font-size:12px
-}
-.progress{
-position:absolute;bottom:0;left:0;height:3px;
-background:linear-gradient(90deg,var(--pink),var(--purple));
-width:5%;z-index:20;transition:width .5s
-}
-.page{
-position:absolute;inset:0;padding:88px 24px 85px;
-display:none;align-items:center;justify-content:center;
-text-align:center;overflow-y:auto;scrollbar-width:none;
-animation:pageIn .7s ease both
-}
-.page::-webkit-scrollbar{display:none}
-.page.active{display:flex}
-.content{width:min(100%,560px);margin:auto;position:relative;z-index:2}
-@keyframes pageIn{
-from{opacity:0;transform:translateY(25px) scale(.98)}
-to{opacity:1;transform:translateY(0) scale(1)}
-}
-.eyebrow{
-font-size:11px;letter-spacing:5px;color:#e99bc5;
-text-transform:uppercase;margin-bottom:22px
-}
-h1,h2{font-family:"DM Serif Display",serif;font-weight:400;line-height:1.12}
-h1{font-size:clamp(39px,10vw,66px);margin:14px 0 22px;text-shadow:0 0 28px #ff4b9b66}
-h2{font-size:clamp(30px,7vw,45px);margin:12px 0 20px}
-.script{
-font-family:"Great Vibes",cursive;color:#ff9bc8;
-font-size:clamp(35px,9vw,54px);margin:10px 0
-}
-p{color:#d5c2d0;font-size:14px;line-height:2;margin:12px auto;max-width:490px}
-.big-icon{font-size:70px;display:block;margin:22px auto;filter:drop-shadow(0 0 18px #ff50a5)}
-.glow{color:#ffd8eb;text-shadow:0 0 12px #ff55a5,0 0 30px #ff55a5}
-.btn{
-border:0;border-radius:40px;padding:16px 27px;color:white;
-background:linear-gradient(110deg,#ec3294,#a747d6);
-letter-spacing:2px;font-size:11px;font-weight:600;
-box-shadow:0 8px 35px #d72d8b55;margin:12px 5px;min-width:190px;
-transition:.25s
-}
-.btn:active{transform:scale(.96)}
-.btn.outline{background:transparent;border:1px solid #87536f;box-shadow:none}
-.card{
-background:linear-gradient(145deg,#29152bdb,#130d1c);
-border:1px solid #75405f66;border-radius:25px;
-padding:25px 20px;margin:14px auto;
-box-shadow:0 15px 55px #0007
-}
-.card h3{font-family:"DM Serif Display";font-size:24px;font-weight:400;color:#ffc0dc;margin:5px}
-.card p{font-size:13px}
-.pill{
-display:inline-block;border:1px solid #8a496b;
-border-radius:30px;padding:9px 15px;margin:5px;
-color:#ffc4df;font-size:11px
-}
-.heart{
-font-size:60px;color:#ff4c9b;
-animation:heartbeat 1.4s infinite;
-filter:drop-shadow(0 0 20px #ff399b)
-}
-@keyframes heartbeat{50%{transform:scale(1.18)}}
-.float{
-position:absolute;pointer-events:none;
-animation:fall linear forwards;z-index:5
-}
-@keyframes fall{
-0%{transform:translateY(-12vh) rotate(0);opacity:0}
-10%{opacity:1}
-100%{transform:translateY(110vh) rotate(360deg);opacity:0}
-}
-.balloons{display:flex;justify-content:center;gap:14px;margin:28px}
-.balloon{font-size:52px;animation:float 2.2s ease-in-out infinite alternate;cursor:pointer}
+.panel::-webkit-scrollbar{width:5px}.panel::-webkit-scrollbar-thumb{background:#ff76aa88;border-radius:10px}
+.matrix-title{font-family:monospace;font-weight:700;letter-spacing:7px;font-size:clamp(54px,15vw,112px);color:#fff;text-shadow:0 0 12px #fff,0 0 35px #ff4c9a}
+.big-heart{font-size:clamp(70px,18vw,125px);color:#ff68a6;filter:drop-shadow(0 0 24px #ff4b9d);animation:heartbeat 1.5s infinite}
+.iloveyou{font-family:"Great Vibes",cursive;font-size:clamp(48px,11vw,82px);line-height:1.12;margin:18px 0;color:#ffd1e5;text-shadow:0 0 10px #ff4c9a,0 0 28px #ff4c9a,0 0 55px #b45bff;animation:lovePulse 1.8s ease-in-out infinite}
+@keyframes lovePulse{50%{transform:scale(1.06);text-shadow:0 0 18px #ff4c9a,0 0 42px #ff4c9a,0 0 70px #b45bff}}
+.love-reveal{display:none;max-width:520px;margin:16px auto;padding:16px;border:1px solid #ff9bc477;border-radius:18px;background:#ff6da91a;color:#ffe5f0;line-height:2;font-size:14px;animation:screenIn .5s ease both}
+.love-reveal.show{display:block}
+@keyframes heartbeat{50%{transform:scale(1.12)}}
+.progress{height:8px;width:min(300px,80vw);background:#ffffff20;border-radius:20px;overflow:hidden;margin:22px auto}
+.progress>i{display:block;width:0;height:100%;background:linear-gradient(90deg,#ff6da9,#b58aff);box-shadow:0 0 16px #ff6da9;transition:width .15s}
+.type{font-family:monospace;min-height:28px;color:#f5c8df}
+.countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;width:100%;max-width:480px;margin:24px auto}
+.time{padding:15px 4px;border:1px solid #ffffff25;border-radius:16px;background:#ffffff0d}
+.time b{display:block;font-size:clamp(22px,6vw,36px);color:#ff9bc4;font-weight:500}
+.time span{font-size:9px;letter-spacing:2px;color:#d4c2d4}
+.gift{font-size:100px;filter:drop-shadow(0 0 20px #ff6da9);animation:float 2s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.balloons{display:flex;gap:13px;flex-wrap:wrap;justify-content:center;max-width:420px;margin:25px auto}
+.balloon{font-size:54px;background:none;border:0;filter:drop-shadow(0 5px 10px #0008);animation:float 2.3s ease-in-out infinite}
 .balloon:nth-child(even){animation-delay:.7s}
-@keyframes float{to{transform:translateY(-18px)}}
-.envelope{font-size:95px;cursor:pointer;animation:float 2s infinite alternate}
-.nav{
-position:absolute;bottom:15px;left:0;right:0;
-display:flex;justify-content:space-between;align-items:center;
-padding:0 22px;z-index:15
+.balloon.popped{opacity:.15;transform:scale(.3);pointer-events:none;animation:none}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px auto;max-width:540px}
+.memory-card{height:210px;border:1px solid #ffffff30;border-radius:18px;background:linear-gradient(150deg,#38213e,#171020);padding:10px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 12px 30px #0006;transform:rotate(-1deg)}
+.memory-card:nth-child(even){transform:rotate(1.5deg)}
+.memory-card img{width:100%;height:145px;object-fit:cover;border-radius:12px;background:#ffffff12}
+.memory-card p{font-family:"Great Vibes",cursive;font-size:23px;color:#ffc1d9}
+.upload{display:inline-block;padding:12px 16px;border:1px dashed #ff9bc4;border-radius:14px;color:#ffd5e6;font-size:12px;margin:10px;cursor:pointer}
+.upload input{display:none}
+.envelope{font-size:105px;filter:drop-shadow(0 0 20px #ff6da9);animation:float 2s infinite}
+.letter{width:100%;height:70vh;min-height:420px;max-height:760px;max-width:560px;overflow-y:auto;text-align:left;background:linear-gradient(145deg,#fff1f6,#f7dce9);color:#532c43;border-radius:22px;padding:28px 23px;box-shadow:0 20px 65px #0008}
+.letter h2{text-align:center;font:48px "Great Vibes",cursive;color:#d94f88;margin-bottom:15px}
+.letter p{font-size:13px;line-height:2;margin:12px 0}
+.signature{text-align:right;font:32px "Great Vibes",cursive;color:#d94f88;margin-top:18px}
+.reason-list{width:min(500px,100%);display:grid;gap:11px;margin:20px auto}
+.reason{padding:16px 18px;text-align:left;border-radius:16px;background:#ffffff10;border:1px solid #ffffff20}
+.reason b{display:block;color:#ff9bc4;margin-bottom:4px}
+.timeline{width:min(500px,100%);text-align:left;margin:20px auto;border-left:1px solid #ff8db9;padding-left:20px}
+.timeline article{position:relative;padding:5px 0 20px}
+.timeline article:before{content:"";position:absolute;left:-25px;top:10px;width:9px;height:9px;border-radius:50%;background:#ff82b5;box-shadow:0 0 12px #ff82b5}
+.timeline h3{font-size:14px;color:#ffb2d0;margin-bottom:5px}
+.timeline p{font-size:12px;color:#d4c4d8;line-height:1.8}
+.choices{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+.choice{min-width:120px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#29172d;border:1px solid #ff8db9;color:#ffe8f1;border-radius:30px;padding:10px 16px;font-size:12px;z-index:30;display:none}
+@media(max-width:430px){
+ .screen{padding:30px 14px}
+ .panel,.letter{padding:23px 17px}
+ .memory-card{height:180px}.memory-card img{height:118px}
+ .countdown{gap:5px}.time{padding:12px 2px}
 }
-.nav button{
-background:#201324;border:1px solid #66415b;
-color:#f9c9df;border-radius:30px;padding:11px 20px
-}
-.counter{font-size:11px;letter-spacing:3px;color:#98768f}
-#matrix{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
-.matrix-wrap{position:absolute;inset:0;background:#05050b}
-.matrix-title{position:relative;z-index:2;text-shadow:0 0 20px #ff4eaa}
-.matrix-sub{position:relative;z-index:2}
-.rain-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.rain-word{
-position:absolute;top:-70px;white-space:nowrap;
-color:#ff7dbb;text-shadow:0 0 12px #ff2c91;
-font-size:13px;letter-spacing:2px;
-animation:rain linear infinite
-}
-@keyframes rain{to{transform:translateY(115vh);opacity:.1}}
-.proposal{
-border:1px solid #6b405c;border-radius:38px;
-min-height:100%;width:100%;display:flex;
-align-items:center;justify-content:center;padding:32px 18px;
-background:linear-gradient(150deg,#1c1020dd,#120a18ee);
-box-shadow:inset 0 0 55px #ff3d9b13,0 0 35px #ff4aa51c
-}
-.proposal h1{font-size:clamp(42px,10vw,65px)}
-.proposal .script{margin:18px 0}
-.proposal .big-icon{font-size:76px}
-.original-ending{
-border-top:1px solid #73435d;margin-top:45px;padding-top:35px
-}
-.original-ending h2{color:#ffd3e8}
-.love-rain .rain-word{font-size:15px;font-weight:600;color:#ff8ac7}
-@media(max-height:650px){
-.page{padding-top:70px;padding-bottom:70px}
-.card{padding:18px;margin:9px auto}
-.big-icon{font-size:52px}
-}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
 </head>
-
 <body>
-<div id="app">
+<div id="stars"></div><canvas id="matrix"></canvas><canvas id="confetti"></canvas><div id="petals"></div>
+<div class="toast" id="toast"></div>
 
-<div class="top">
-<div class="brand">A LITTLE FOREVER ♡</div>
-<button class="music" id="musicBtn" onclick="toggleMusic()">♫ MUSIC OFF</button>
-</div>
-
-<div id="pages">
-
-<!-- PAGE 1 -->
-<section class="page active">
-<div class="content">
-<div class="eyebrow">A SECRET BIRTHDAY PROJECT</div>
-<div class="heart">♥</div>
-<div class="script">Something special...</div>
-<h1>A Little Surprise<br>For You</h1>
-<p>A little digital world, made especially for you.</p>
-<button class="btn" onclick="next()">OPEN MY SURPRISE ✨</button>
-</div>
+<!-- SCREEN 1: MATRIX COUNTDOWN + YOU / MY / LOVE HEART -->
+<section class="screen active" id="s1">
+ <p class="kicker">A little surprise is loading</p>
+ <div class="matrix-title" id="matrixWord">3</div>
+ <p class="tiny">R &amp; D • A SECRET BIRTHDAY PROJECT</p>
+ <div class="progress"><i id="loadBar"></i></div>
+ <p class="type" id="loadText">Initializing something special...</p>
+ <p class="script glow" id="loveWord">You</p>
+ <div class="big-heart">♥</div>
+ <p class="sub">A little digital world, made especially for you.</p>
+ <button class="btn" id="startBtn" hidden onclick="go('s2')">Open My Surprise ✨</button>
 </section>
 
-<!-- PAGE 2 -->
-<section class="page">
-<div class="content">
-<div class="eyebrow">A SECRET MESSAGE</div>
-<div class="big-icon">💌</div>
-<div class="script">Hey, my love...</div>
-<h1>Are You Ready?</h1>
-<p>Tumhare liye ek chhota sa surprise hai. But first, promise me you'll explore everything. ❤️</p>
-<button class="btn" onclick="next()">CHALLENGE ACCEPTED ❤️</button>
-</div>
+<!-- SCREEN 2: WELCOME / LOVE SEARCH -->
+<section class="screen" id="s2">
+ <p class="kicker">Search completed • 1 result found</p>
+ <div class="panel">
+  <p class="script">Hey Sundari...</p>
+  <h1 class="heading glow">Sundari, Chudail Aadmi! 😄</h1>
+  <p class="sub">Tumhare liye ek chhota sa surprise hai. But first, promise me you'll explore everything. ❤️</p>
+  <div class="big-heart">♥</div>
+  <p class="tiny">INITIALIZING LOVE.EXE</p>
+  <div class="progress"><i style="width:100%"></i></div>
+  <button class="btn" onclick="go('s3')">Challenge Accepted ❤️</button>
+ </div>
 </section>
 
-<!-- PAGE 3 -->
-<section class="page">
-<div class="content">
-<div class="eyebrow">A QUESTION FOR YOU</div>
-<div class="script">For you, my love</div>
-<h2>Ek Question Puchu?</h2>
-<div class="card"><h3>Late Night Talks 🌙</h3><p>Chhoti-chhoti baatein bhi special ban jaati hain.</p></div>
-<div class="card"><h3>My Favourite Notification 💌</h3><p>Tumhara message dekhkar smile aa jaati hai.</p></div>
-<button class="btn" onclick="next()">HAAN, PUCHO ❤️</button>
-</div>
+<!-- SCREEN 3: FOR YOU CARDS / QUESTION -->
+<section class="screen" id="s3">
+ <p class="kicker">Screen 03 • For you</p>
+ <div class="panel">
+  <p class="script">For you, Sundari</p>
+  <h2 class="heading">Ek Question Puchu?</h2>
+  <p class="sub">Jab bhi tum online aate ho, mera mood automatically better ho jata hai. ❤️</p>
+  <div class="reason-list">
+   <div class="reason"><b>Late Night Talks 🌙</b>Chhoti-chhoti baatein bhi special ban jaati hain.</div>
+   <div class="reason"><b>My Favourite Notification 💌</b>Tumhara message dekhkar smile aa jaati hai.</div>
+   <div class="reason"><b>My Favourite Trouble 😄</b>Haan, tum hi ho mere cute se Chudail Aadmi!</div>
+  </div>
+  <button class="btn" onclick="go('s4')">Haan, Pucho ❤️</button>
+ </div>
 </section>
 
-<!-- PAGE 4 -->
-<section class="page">
-<div class="content">
-<div class="eyebrow">ONE TINY QUESTION</div>
-<div class="heart">♥</div>
-<h1>Will You Keep Smiling?</h1>
-<p>Aur apne dreams ke peeche hamesha confidence se jaana? ❤️</p>
-<button class="btn" onclick="next()">YES ❤️</button>
-<button class="btn outline" onclick="next()">EK BAAR AUR SOCHUN? 😄</button>
-</div>
+<!-- SCREEN 4: YES / FUN ANSWER -->
+<section class="screen" id="s4">
+ <p class="kicker">One tiny question</p>
+ <div class="panel">
+  <div class="big-heart">♥</div>
+  <h1 class="heading glow">Sundari, will you keep smiling?</h1>
+  <p class="sub">Aur apne dreams ke peeche hamesha confidence se jaana? ❤️</p>
+  <div class="choices">
+   <button class="btn choice" onclick="answerYes()">YES ❤️</button>
+   <button class="btn secondary choice" onclick="answerMaybe()">Ek baar aur sochun? 😄</button>
+  </div>
+  <p class="tiny" id="answerText">Choose carefully, Sundari! 😂</p>
+ </div>
 </section>
 
-<!-- PAGE 5 -->
-<section class="page">
-<div class="content">
-<div class="eyebrow">OUR LITTLE STORY</div>
-<div class="big-icon">✨</div>
-<div class="script">A new chapter...</div>
-<h1>Welcome to Our Story</h1>
-<p>Some beautiful stories begin with one simple click. This is one little chapter worth celebrating.</p>
-<button class="btn" onclick="next()">LET'S BEGIN 💗</button>
-</div>
+<!-- SCREEN 5: WELCOME TO OUR STORY + COUNTDOWN -->
+<section class="screen" id="s5">
+ <p class="kicker">Together since our own little story</p>
+ <h1 class="script glow">Welcome to Our Story ❤️</h1>
+ <p class="sub">Some love stories start with one simple click...</p>
+ <div class="countdown">
+  <div class="time"><b id="days">00</b><span>DAYS</span></div>
+  <div class="time"><b id="hours">00</b><span>HOURS</span></div>
+  <div class="time"><b id="minutes">00</b><span>MINUTES</span></div>
+  <div class="time"><b id="seconds">00</b><span>SECONDS</span></div>
+ </div>
+ <p class="script" style="font-size:38px">01 January 🎂</p>
+ <p class="sub">A new year, a new chapter, and one very special birthday.</p>
+ <button class="btn" onclick="go('s6')">Continue to Your Gift 🎁</button>
 </section>
 
-<!-- PAGE 6 -->
-<section class="page">
-<div class="content">
-<div class="eyebrow">A LITTLE COUNTDOWN</div>
-<div class="big-icon">⏳</div>
-<h1 id="countNum" class="glow">25</h1>
-<div class="script">Every second is special</div>
-<p>Because someone wonderful deserves a wonderful day.</p>
-<button class="btn" onclick="next()">SKIP TO THE MAGIC ✨</button>
-</div>
+<!-- SCREEN 6: GIFT UNWRAP -->
+<section class="screen" id="s6">
+ <p class="kicker">Screen 04 • A little gift</p>
+ <div class="panel">
+  <p class="script">This one's specially for you, Sundari</p>
+  <div class="gift" id="giftIcon">🎁</div>
+  <h2 class="heading">A Gift Full of Love</h2>
+  <p class="sub">No wrapping paper needed. Just tap to unwrap your surprise.</p>
+  <button class="btn" onclick="unwrapGift()">Unwrap It 🎀</button>
+ </div>
 </section>
 
-<!-- PAGE 7 -->
-<section class="page">
-<div class="content">
-<div class="eyebrow">A LITTLE GIFT</div>
-<div class="envelope" onclick="this.innerHTML='🎁';this.style.transform='scale(1.2)'">🎁</div>
-<h1>A Gift Full of Love</h1>
-<p>No wrapping paper needed. Just tap to unwrap your surprise.</p>
-<button class="btn" onclick="next()">UNWRAP IT 🎀</button>
-</div>
+<!-- SCREEN 7: BIRTHDAY WISH -->
+<section class="screen" id="s7">
+ <p class="kicker">Screen 05 • Make a wish</p>
+ <div class="big-heart">♥</div>
+ <h1 class="script glow">Happy Birthday</h1>
+ <h2 class="heading" id="birthdayName">Sundari</h2>
+ <div class="gift">🎂</div>
+ <p class="sub">May your year be full of happiness, good health, new opportunities and dreams coming true.</p>
+ <button class="btn" onclick="makeWish()">Make a Wish ✨</button>
 </section>
 
-<!-- PAGE 8 -->
-<section class="page">
-<div class="content">
-<div class="eyebrow">MAKE A WISH</div>
-<div class="big-icon">🎂</div>
-<div class="script">Happy Birthday</div>
-<h1>My Love</h1>
-<p>May your year be full of happiness, good health, new opportunities and dreams coming true.</p>
-<button class="btn" onclick="next()">MAKE A WISH ✨</button>
-</div>
+<!-- SCREEN 8: LITTLE MEMORIES -->
+<section class="screen" id="s8">
+ <p class="kicker">Screen 06 • Little memories</p>
+ <h1 class="script glow">Beautiful Memories</h1>
+ <p class="sub">Add your favourite pictures here. These stay on this device until you add the image files to your website folder.</p>
+ <div class="panel">
+  <div class="grid" id="memoryGrid">
+   <div class="memory-card"><img alt="Memory one" src="https://placehold.co/500x400/29172d/ffc1d9?text=Memory+1"><p>That Smile ❤️</p></div>
+   <div class="memory-card"><img alt="Memory two" src="https://placehold.co/500x400/29172d/ffc1d9?text=Memory+2"><p>Beautiful Memory ✨</p></div>
+   <div class="memory-card"><img alt="Memory three" src="https://placehold.co/500x400/29172d/ffc1d9?text=Memory+3"><p>Little Moments 🌙</p></div>
+   <div class="memory-card"><img alt="Memory four" src="https://placehold.co/500x400/29172d/ffc1d9?text=Memory+4"><p>Just Us 💗</p></div>
+  </div>
+  <label class="upload">＋ Choose photos (up to 8)<input id="photoInput" type="file" accept="image/*" multiple></label>
+  <p class="tiny">For permanent online photos, put them in your website folder and use their file paths.</p>
+  <button class="btn" onclick="go('s9')">Next Surprise 💌</button>
+ </div>
 </section>
 
-<!-- PAGE 9 -->
-<section class="page">
-<div class="content">
-<div class="eyebrow">A LITTLE CELEBRATION</div>
-<h1>Let The Party Begin!</h1>
-<div class="balloons">
-<span class="balloon">🎈</span>
-<span class="balloon">🎈</span>
-<span class="balloon">🎈</span>
-</div>
-<p>Sending you a sky full of happiness and a heart full of wishes.</p>
-<button class="btn" onclick="next()">MORE MAGIC 🎉</button>
-</div>
+<!-- SCREEN 9: UNREAD MESSAGE -->
+<section class="screen" id="s9">
+ <p class="kicker">You have one unread message</p>
+ <div class="envelope">💌</div>
+ <h1 class="heading">A Letter Just For You</h1>
+ <p class="sub">Something I wanted to tell you on your special day...</p>
+ <button class="btn" onclick="go('s10')">Open Letter ❤️</button>
 </section>
 
-<!-- PAGE 10 -->
-<section class="page">
-<div class="content">
-<div class="eyebrow">FIVE LITTLE SURPRISES</div>
-<h2>Pop The Balloons</h2>
-<p>Tap all five balloons to unlock the next page.</p>
-<div class="balloons" id="popBalloons">
-<span class="balloon" onclick="pop(this)">🎈</span>
-<span class="balloon" onclick="pop(this)">🎈</span>
-<span class="balloon" onclick="pop(this)">🎈</span>
-<span class="balloon" onclick="pop(this)">🎈</span>
-<span class="balloon" onclick="pop(this)">🎈</span>
-</div>
-<p id="popCount">0 / 5 popped</p>
-<button class="btn" id="popNext" onclick="next()" disabled>UNLOCKED 🔒</button>
-</div>
+<!-- SCREEN 10: LOVE LETTER -->
+<section class="screen" id="s10">
+ <p class="kicker">A little note from R &amp; D</p>
+ <div class="letter">
+  <h2>My Dear Sundari ❤️</h2>
+  <p>Happy Birthday, mere Sundari!</p>
+  <p>Mujhe nahi pata ki main apni saari feelings words mein kaise bataun, lekin aaj bas itna kehna chahti hoon ki tum mere liye bahut special ho.</p>
+  <p>Tumhari smile hamesha bani rahe, tumhare saare dreams poore hon, aur tum life mein jo bhi achieve karna chahte ho uske liye tumhe himmat aur success mile.</p>
+  <p>Thank you meri life ka ek beautiful part hone ke liye. Kabhi-kabhi tum bahut annoying hote ho, mere Chudail Aadmi 😂, lekin phir bhi tumhari jagah special hai.</p>
+  <p>Khush rehna, apna khayal rakhna, aur apne goals ko kabhi mat chhodna.</p>
+  <p><b>Happy Birthday once again, Sundari! ❤️</b></p>
+  <div class="signature">Yours, R&D 💗</div>
+ </div>
+ <button class="btn" onclick="go('s11')">One More Surprise 🎈</button>
 </section>
 
-<!-- PAGE 11 -->
-<section class="page">
-<div class="content">
-<div class="eyebrow">LITTLE REASONS</div>
-<h1>Reasons To Smile</h1>
-<div class="card"><h3>Your Smile 😊</h3><p>It can make an ordinary day feel brighter.</p></div>
-<div class="card"><h3>Your Energy ✨</h3><p>You bring your own spark wherever you go.</p></div>
-<div class="card"><h3>Your Dreams 🌟</h3><p>Keep working for the future you want.</p></div>
-<button class="btn" onclick="next()">A FEW MORE THINGS 💗</button>
-</div>
+<!-- SCREEN 11: POP FIVE BALLOONS -->
+<section class="screen" id="s11">
+ <p class="kicker">Screen 07 • Surprise unlocked</p>
+ <h1 class="script glow">Pop 5 Balloons</h1>
+ <p class="sub">Pop all five balloons to unlock your next surprise 🎈</p>
+ <div class="balloons" id="balloons">
+  <button class="balloon" aria-label="Pop balloon">🎈</button>
+  <button class="balloon" aria-label="Pop balloon">🎈</button>
+  <button class="balloon" aria-label="Pop balloon">🎈</button>
+  <button class="balloon" aria-label="Pop balloon">🎈</button>
+  <button class="balloon" aria-label="Pop balloon">🎈</button>
+ </div>
+ <p id="balloonCount" class="script" style="font-size:32px">0 / 5 popped</p>
+ <button class="btn" id="balloonNext" disabled onclick="go('s12')">Surprise Unlocked 🔓</button>
 </section>
 
-<!-- PAGE 12 -->
-<section class="page">
-<div class="content">
-<div class="eyebrow">A FEW LITTLE MOMENTS</div>
-<h1>Our Little Chapters</h1>
-<div class="card"><h3>The Beginning 💗</h3><p>Every special story has a beginning.</p></div>
-<div class="card"><h3>That One Memory ✨</h3><p>A small moment can become a beautiful memory.</p></div>
-<div class="card"><h3>More To Come 🌙</h3><p>May life bring you more laughter and reasons to smile.</p></div>
-<button class="btn" onclick="next()">NEXT CHAPTER 💌</button>
-</div>
+<!-- SCREEN 12: REASONS TO SMILE -->
+<section class="screen" id="s12">
+ <p class="kicker">Screen 08</p>
+ <h1 class="script glow">Reasons To Smile</h1>
+ <div class="reason-list">
+  <div class="reason"><b>Your Smile 😊</b>It can make an ordinary day feel brighter.</div>
+  <div class="reason"><b>Your Energy ✨</b>You bring your own spark wherever you go.</div>
+  <div class="reason"><b>Your Dreams 🌟</b>Keep working for the future you want.</div>
+  <div class="reason"><b>Your Silly Side 😂</b>Especially when you act like a Chudail Aadmi!</div>
+ </div>
+ <button class="btn" onclick="go('s13')">A Few Little Moments...</button>
 </section>
 
-<!-- PAGE 13 -->
-<section class="page">
-<div class="content">
-<div class="eyebrow">A LITTLE REMINDER</div>
-<div class="big-icon">🌷</div>
-<h1>You Are Special</h1>
-<p>Never forget how much your presence can brighten an ordinary day. Keep believing in yourself.</p>
-<div class="footer-note">Keep shining, always ♡</div>
-<button class="btn" onclick="next()">ONE MORE SURPRISE</button>
-</div>
+<!-- SCREEN 13: TIMELINE -->
+<section class="screen" id="s13">
+ <p class="kicker">Screen 09</p>
+ <h1 class="script glow">A Few Little Moments...</h1>
+ <div class="timeline">
+  <article><h3>The Beginning 💗</h3><p>Every special story has a beginning. This is one little chapter worth celebrating.</p></article>
+  <article><h3>That One Memory ✨</h3><p>A small moment can become a beautiful memory.</p></article>
+  <article><h3>More To Come 🌙</h3><p>May life bring you more laughter, achievements and reasons to smile.</p></article>
+ </div>
+ <button class="btn" onclick="go('s14')">Wait... One Last Thing 👀</button>
 </section>
 
-<!-- PAGE 14 -->
-<section class="page">
-<div class="content">
-<div class="eyebrow">A WISH FROM THE HEART</div>
-<div class="big-icon">🌠</div>
-<h1>May Your Dreams Come True</h1>
-<p>May every new morning bring you courage, every challenge make you stronger, and every little victory make you proud.</p>
-<button class="btn" onclick="next()">MAKE ANOTHER WISH ✨</button>
-</div>
+<!-- SCREEN 14: FINAL -->
+<section class="screen" id="s14">
+ <p class="kicker">The final screen • R &amp; D</p>
+ <div class="big-heart">♥</div>
+ <h1 class="script glow">Happy Birthday, Sundari!</h1>
+ <div class="iloveyou">I LOVE YOU, SUNDARI! <span aria-hidden="true">❤️</span></div>
+ <p class="sub">A thousand words, one feeling — I love you. You are my favourite part of this little story. 💗</p>
+ <button class="btn" onclick="revealLove()">Tap for 100 I Love Yous 💌</button>
+ <div class="love-reveal" id="loveReveal">I LOVE YOU ❤️ I LOVE YOU 💗 I LOVE YOU 💖<br>I LOVE YOU, SUNDARI! You are so special to me. ✨<br>Forever sending you love, smiles and happiness. — R&amp;D 💞</div>
+ <p class="script" style="font-size:42px;margin:20px">Never stop smiling.</p>
+ <p class="tiny">MADE WITH ♥ BY R &amp; D</p>
+ <button class="btn" onclick="launchConfetti();showToast('Happy Birthday, Sundari! ❤️')">Celebrate Again 🎉</button>
+ <button class="btn secondary" onclick="restart()">Watch Again ↻</button>
 </section>
-
-<!-- PAGE 15 -->
-<section class="page">
-<div class="content">
-<div class="eyebrow">A LITTLE HAPPINESS</div>
-<div class="big-icon">🦋</div>
-<h1>Keep Being You</h1>
-<p>Your silly side, your dreams, your laughter — all the little things make this story special.</p>
-<button class="btn" onclick="next()">CONTINUE 💗</button>
-</div>
-</section>
-
-<!-- PAGE 16 -->
-<section class="page">
-<div class="content">
-<div class="eyebrow">ONE UNREAD MESSAGE</div>
-<div class="envelope" onclick="this.innerHTML='💖'">💌</div>
-<h1>A Letter Just For You</h1>
-<p>Something I wanted to tell you on your special day...</p>
-<button class="btn" onclick="next()">OPEN LETTER ❤️</button>
-</div>
-</section>
-
-<!-- PAGE 17 -->
-<section class="page">
-<div class="content">
-<div class="eyebrow">A LITTLE NOTE FROM THE HEART</div>
-<div class="card">
-<div class="script">My Dear Love ❤️</div>
-<p>Happy Birthday, my love!</p>
-<p>Mujhe nahi pata ki main apni saari feelings words mein kaise bataun, lekin aaj bas itna kehna chahti hoon ki tum mere liye bahut special ho.</p>
-<p>Tumhari smile hamesha bani rahe, tumhare saare dreams poore hon, aur tum life mein jo bhi achieve karna chahte ho uske liye tumhe himmat aur success mile.</p>
-<p>Thank you meri life ka ek beautiful part hone ke liye.</p>
-<p>Khush rehna, apna khayal rakhna, aur apne goals ko kabhi mat chhodna.</p>
-<p>Happy Birthday once again! ❤️</p>
-<div class="script">With love, always 💗</div>
-</div>
-<button class="btn" onclick="next()">ONE MORE SURPRISE 🎈</button>
-</div>
-</section>
-
-<!-- PAGE 18 -->
-<section class="page">
-<div class="content">
-<div class="eyebrow">ALMOST AT THE END</div>
-<div class="heart">♥</div>
-<h1>One Last Thing...</h1>
-<p>But before the final surprise, there is something I want you to see.</p>
-<div class="pill">A LITTLE FOREVER</div>
-<div class="pill">ENDLESS LOVE</div>
-<button class="btn" onclick="next()">SHOW ME 👀</button>
-</div>
-</section>
-
-<!-- PAGE 19: MATRIX LOVE CODE -->
-<section class="page" id="page19">
-<div class="matrix-wrap">
-<canvas id="matrix"></canvas>
-<div class="rain-layer" id="matrixWords"></div>
-</div>
-<div class="content matrix-title">
-<div class="eyebrow">LOVE.EXE</div>
-<div class="script">A message from my heart...</div>
-<h1 class="glow">I LOVE YOU</h1>
-<p class="matrix-sub">Some feelings don't need an explanation.<br>They just keep flowing, endlessly. ❤️</p>
-<button class="btn" onclick="next()">ENTER MY FOREVER ♡</button>
-</div>
-</section>
-
-<!-- PAGE 20: PROPOSAL + ORIGINAL ENDING -->
-<section class="page love-rain" id="page20">
-<div class="rain-layer" id="loveRain"></div>
-<div class="proposal">
-<div class="content">
-<div class="eyebrow">A LITTLE FOREVER ♡</div>
-<div class="heart">♥</div>
-<div class="script">My love...</div>
-<h1>Will You Stay<br>My Forever?</h1>
-<div class="big-icon">💍</div>
-<p>Not just for the beautiful days, but for all the ordinary days too. For every laugh, every dream, every new beginning. I want to keep choosing you.</p>
-
-<button class="btn" onclick="celebrate()">YES, MY FOREVER ♡</button>
-<button class="btn outline" onclick="celebrate()">ALWAYS AND ALWAYS</button>
-
-<div class="footer-note">A little forever, with you. ♡</div>
-
-<!-- ORIGINAL FINAL MESSAGE -->
-<div class="original-ending">
-<div class="eyebrow">THE LAST LITTLE MESSAGE</div>
-<h2>Happy Birthday, My Love!</h2>
-<h2>I LOVE YOU! ❤️</h2>
-<p>A thousand words, one feeling — I love you. You are my favourite part of this little story. 💗</p>
-
-<button class="btn" onclick="showHundred()">TAP FOR 100 I LOVE YOUS 💌</button>
-
-<div id="hundredLove" style="line-height:2;color:#ff9bc8;margin:15px auto;overflow-wrap:anywhere"></div>
-
-<p>I LOVE YOU! You are so special to me. ✨</p>
-<p>Forever sending you love, smiles and happiness. 💞</p>
-<p>Never stop smiling.</p>
-<div class="script">MADE WITH ♥</div>
-<button class="btn outline" onclick="goTo(1)">WATCH AGAIN ↻</button>
-</div>
-</div>
-</div>
-</section>
-
-</div>
-
-<div class="nav">
-<button onclick="previous()">← BACK</button>
-<div class="counter" id="counter">01 / 20</div>
-<button onclick="next()">NEXT →</button>
-</div>
-<div class="progress" id="progress"></div>
-
-</div>
 
 <script>
-let current=1;
-const total=20;
-const pages=[...document.querySelectorAll(".page")];
+/* PERSONAL DETAILS — already filled in */
+const CONFIG = {
+  name: "Sundari",
+  initials: "R&D",
+  birthday: "2027-01-01"
+};
 
-function goTo(n){
-current=Math.max(1,Math.min(total,n));
-pages.forEach((p,i)=>p.classList.toggle("active",i===current-1));
-document.getElementById("counter").textContent=
-String(current).padStart(2,"0")+" / 20";
-document.getElementById("progress").style.width=(current/total*100)+"%";
-
-if(current===6)startCountdown();
-if(current===19)startMatrix();
-if(current===20)startLoveRain();
+/* Screen navigation */
+function go(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  const target=document.getElementById(id);
+  target.classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(id==="s5") updateCountdown();
+}
+function restart(){
+  popped=0;
+  document.querySelectorAll(".balloon").forEach(b=>{b.classList.remove("popped");b.textContent="🎈"});
+  document.getElementById("balloonCount").textContent="0 / 5 popped";
+  document.getElementById("balloonNext").disabled=true;
+  go("s1");
 }
 
-function next(){if(current<total)goTo(current+1)}
-function previous(){if(current>1)goTo(current-1)}
+/* Matrix rain backdrop */
+const matrix=document.getElementById("matrix"), mctx=matrix.getContext("2d");
+let cols=0,drops=[];
+function sizeMatrix(){
+  matrix.width=innerWidth;matrix.height=innerHeight;
+  cols=Math.ceil(matrix.width/17);drops=Array(cols).fill(1);
+}
+sizeMatrix();addEventListener("resize",sizeMatrix);
+function drawMatrix(){
+  mctx.fillStyle="rgba(9,6,17,.13)";mctx.fillRect(0,0,matrix.width,matrix.height);
+  mctx.font="14px monospace";mctx.fillStyle="#ff75ad";
+  const chars="R&DLOVE0123456789";
+  drops.forEach((y,i)=>{
+    mctx.fillText(chars[Math.floor(Math.random()*chars.length)],i*17,y*17);
+    if(y*17>matrix.height&&Math.random()>.975)drops[i]=0;
+    drops[i]++;
+  });
+}
+setInterval(drawMatrix,55);
 
-let popped=0;
-function pop(el){
-if(el.dataset.done)return;
-el.dataset.done="yes";
-el.textContent="✨";
-el.style.transform="scale(0)";
-popped++;
-document.getElementById("popCount").textContent=popped+" / 5 popped";
-if(popped===5){
-const b=document.getElementById("popNext");
-b.disabled=false;
-b.textContent="SURPRISE UNLOCKED 🔓";
-}
-}
-
-let countdownStarted=false;
-function startCountdown(){
-if(countdownStarted)return;
-countdownStarted=true;
-let n=25;
-const el=document.getElementById("countNum");
-const timer=setInterval(()=>{
-n--;
-el.textContent=n;
-if(n<=0){
-clearInterval(timer);
-el.textContent="🎂";
-}
-},800);
+/* Falling tiny hearts */
+const petals=document.getElementById("petals");
+for(let i=0;i<22;i++){
+  const p=document.createElement("span");p.className="petal";p.textContent=["♥","✦","♡"][i%3];
+  p.style.left=Math.random()*100+"%";p.style.animationDuration=(9+Math.random()*13)+"s";
+  p.style.animationDelay=(-Math.random()*18)+"s";p.style.fontSize=(10+Math.random()*15)+"px";petals.appendChild(p);
 }
 
-/* Falling emojis and love messages */
-function makeFloat(container,items){
-const el=document.createElement("span");
-el.className="float";
-el.textContent=items[Math.floor(Math.random()*items.length)];
-el.style.left=Math.random()*96+"%";
-el.style.fontSize=(16+Math.random()*20)+"px";
-el.style.animationDuration=(5+Math.random()*7)+"s";
-container.appendChild(el);
-setTimeout(()=>el.remove(),13000);
-}
-
-let loveRainStarted=false;
-function startLoveRain(){
-if(loveRainStarted)return;
-loveRainStarted=true;
-const layer=document.getElementById("loveRain");
-const items=[
-"I LOVE YOU ❤️","🤗","💗","💕",
-"I LOVE YOU 💖","🫂","❤️",
-"I LOVE YOU","💞","💓","HUG 🤗"
-];
-setInterval(()=>makeFloat(layer,items),260);
-}
-
-/* Matrix effect */
-let matrixStarted=false;
-function startMatrix(){
-if(matrixStarted)return;
-matrixStarted=true;
-
-const canvas=document.getElementById("matrix");
-const ctx=canvas.getContext("2d");
-let w,h,columns,drops;
-
-function resize(){
-canvas.width=canvas.offsetWidth*devicePixelRatio;
-canvas.height=canvas.offsetHeight*devicePixelRatio;
-ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
-w=canvas.offsetWidth;
-h=canvas.offsetHeight;
-columns=Math.floor(w/15);
-drops=Array(columns).fill(1);
-}
-resize();
-window.addEventListener("resize",resize);
-
-const words=["I LOVE YOU","LOVE","FOREVER","❤️","MY LOVE"];
-
-setInterval(()=>{
-ctx.fillStyle="rgba(5,5,11,0.10)";
-ctx.fillRect(0,0,w,h);
-ctx.fillStyle="#ff62ad";
-ctx.font="12px monospace";
-
-for(let i=0;i<drops.length;i++){
-const word=words[Math.floor(Math.random()*words.length)];
-ctx.fillText(word,i*15,drops[i]*17);
-if(drops[i]*17>h && Math.random()>.97)drops[i]=0;
-drops[i]++;
-}
+/* Intro sequence: 3, YOU, MY, LOVE, heart */
+const words=["3","YOU","MY","LOVE"];
+let wordIndex=0,progress=0;
+const wordEl=document.getElementById("matrixWord");
+const loadBar=document.getElementById("loadBar");
+const loadText=document.getElementById("loadText");
+const loveWord=document.getElementById("loveWord");
+const introTimer=setInterval(()=>{
+  progress+=2;loadBar.style.width=progress+"%";
+  loadText.textContent="Initializing Love.exe... "+progress+"%";
+  if(progress%25===0){wordIndex=Math.min(3,Math.floor(progress/25));wordEl.textContent=words[wordIndex];}
+  if(progress>=100){
+    clearInterval(introTimer);wordEl.textContent="R&D";loveWord.textContent="YOU  •  MY  •  LOVE";
+    loadText.textContent="Found 1 result ♥";
+    document.getElementById("startBtn").hidden=false;
+    launchConfetti();
+  }
 },65);
 
-const wordLayer=document.getElementById("matrixWords");
-setInterval(()=>{
-const e=document.createElement("span");
-e.className="rain-word";
-e.textContent=words[Math.floor(Math.random()*words.length)];
-e.style.left=Math.random()*90+"%";
-e.style.animationDuration=(5+Math.random()*7)+"s";
-wordLayer.appendChild(e);
-setTimeout(()=>e.remove(),13000);
-},450);
+/* Name labels */
+document.getElementById("birthdayName").textContent=CONFIG.name;
+document.title=CONFIG.initials+" — "+CONFIG.name+"'s Birthday Surprise";
+
+/* Countdown to Jan 1, 2027 */
+function updateCountdown(){
+  const target=new Date(CONFIG.birthday+"T00:00:00").getTime();
+  let diff=target-Date.now();
+  if(diff<0)diff=0;
+  const d=Math.floor(diff/86400000);
+  const h=Math.floor(diff%86400000/3600000);
+  const m=Math.floor(diff%3600000/60000);
+  const s=Math.floor(diff%60000/1000);
+  document.getElementById("days").textContent=d;
+  document.getElementById("hours").textContent=String(h).padStart(2,"0");
+  document.getElementById("minutes").textContent=String(m).padStart(2,"0");
+  document.getElementById("seconds").textContent=String(s).padStart(2,"0");
+}
+setInterval(updateCountdown,1000);updateCountdown();
+
+/* Question interactions */
+function answerYes(){
+  document.getElementById("answerText").textContent="Yayyyyy! Proud of you, Sundari! ❤️";
+  launchConfetti();setTimeout(()=>go("s5"),850);
+}
+function answerMaybe(){
+  document.getElementById("answerText").textContent="Soch lo, Sundari... but smile karna compulsory hai! 😂";
+  showToast("Ek baar aur soch lo, Chudail Aadmi 😄");
 }
 
-/* 100 love messages */
-let hundredShown=false;
-function showHundred(){
-if(hundredShown)return;
-hundredShown=true;
-const box=document.getElementById("hundredLove");
-let output=[];
-for(let i=0;i<100;i++){
-output.push(["I LOVE YOU ❤️","I LOVE YOU 💗","I LOVE YOU 💖"][i%3]);
+/* Gift unwrap */
+function unwrapGift(){
+  const g=document.getElementById("giftIcon");g.textContent="🎉";
+  launchConfetti();setTimeout(()=>go("s7"),900);
 }
-box.innerHTML=output.join(" &nbsp; • &nbsp; ");
+function makeWish(){
+  launchConfetti();showToast("Wish made! May it come true, Sundari ✨");
+  setTimeout(()=>go("s8"),900);
 }
 
-function celebrate(){
-const layer=document.getElementById("loveRain");
-for(let i=0;i<35;i++){
-setTimeout(()=>{
-makeFloat(layer,["🤗","🫂","💗","💕","❤️","✨","I LOVE YOU"]);
-},i*70);
-}
-}
-
-/* Optional background music */
-let audio=null;
-let musicOn=false;
-
-function toggleMusic(){
-const btn=document.getElementById("musicBtn");
-if(!audio){
-audio=new Audio("music.mp3");
-audio.loop=true;
-audio.volume=.45;
-}
-if(!musicOn){
-audio.play().then(()=>{
-musicOn=true;
-btn.textContent="♫ MUSIC ON";
-}).catch(()=>{
-btn.textContent="ADD music.mp3";
+/* Local photo preview (device only until files are uploaded with site) */
+document.getElementById("photoInput").addEventListener("change",e=>{
+  const files=[...e.target.files].filter(f=>f.type.startsWith("image/")).slice(0,8);
+  const grid=document.getElementById("memoryGrid");grid.innerHTML="";
+  files.forEach((file,i)=>{
+    const url=URL.createObjectURL(file);
+    const card=document.createElement("div");card.className="memory-card";
+    const img=document.createElement("img");img.src=url;img.alt="Uploaded memory "+(i+1);
+    const p=document.createElement("p");p.textContent=["That Smile ❤️","Beautiful Memory ✨","Little Moments 🌙","Just Us 💗"][i%4];
+    card.append(img,p);grid.append(card);
+  });
+  if(files.length)showToast(files.length+" photo(s) added to this preview");
 });
-}else{
-audio.pause();
-musicOn=false;
-btn.textContent="♫ MUSIC OFF";
+
+/* Pop all five balloons */
+let popped=0;
+document.querySelectorAll(".balloon").forEach(balloon=>{
+  balloon.addEventListener("click",()=>{
+    if(balloon.classList.contains("popped"))return;
+    balloon.classList.add("popped");balloon.textContent="💥";popped++;
+    document.getElementById("balloonCount").textContent=popped+" / 5 popped";
+    if(popped===5){
+      document.getElementById("balloonNext").disabled=false;
+      launchConfetti();showToast("Surprise unlocked! ❤️");
+    }
+  });
+});
+
+/* Final I LOVE YOU reveal */
+function revealLove(){
+  document.getElementById("loveReveal").classList.add("show");
+  launchConfetti();showToast("I LOVE YOU, SUNDARI! ❤️");
 }
+
+/* Confetti celebration */
+const conf=document.getElementById("confetti"),cctx=conf.getContext("2d");
+let pieces=[];
+function sizeConf(){conf.width=innerWidth;conf.height=innerHeight}
+sizeConf();addEventListener("resize",sizeConf);
+function launchConfetti(){
+  for(let i=0;i<115;i++)pieces.push({
+    x:Math.random()*conf.width,y:-10-Math.random()*conf.height*.3,
+    vx:(Math.random()-.5)*3,vy:2+Math.random()*4,
+    size:3+Math.random()*5,rot:Math.random()*6,
+    color:["#ff6da9","#ffd0e2","#b58aff","#fff0f7"][i%4]
+  });
+}
+function animateConfetti(){
+  cctx.clearRect(0,0,conf.width,conf.height);
+  pieces.forEach(p=>{
+    cctx.save();cctx.translate(p.x,p.y);cctx.rotate(p.rot);
+    cctx.fillStyle=p.color;cctx.fillRect(0,0,p.size,p.size*1.7);cctx.restore();
+    p.x+=p.vx;p.y+=p.vy;p.rot+=.04;
+  });
+  pieces=pieces.filter(p=>p.y<conf.height+20);
+  requestAnimationFrame(animateConfetti);
+}
+animateConfetti();
+
+let toastTimer;
+function showToast(message){
+  const t=document.getElementById("toast");t.textContent=message;t.style.display="block";
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display="none",2300);
 }
 </script>
 </body>
